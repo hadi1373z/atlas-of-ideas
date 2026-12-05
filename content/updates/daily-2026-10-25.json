@@ -4,8 +4,8 @@
   "source_key": "daily:2026-10-25",
   "created_at": "2026-10-25T20:10:25Z",
   "kind": "daily-profile",
-  "person_id": "oded-schramm",
-  "base_revision": null,
+  "person_id": "schramm",
+  "base_revision": "93ec5c39302b397e3bd669ba530d8b8e967db3b03c6bc09d9bd3879ba06e6335",
   "summary": "Oded Schramm's life and foundational work on Benjamini–Schramm local weak limits, recurrence of planar graph limits, unimodularity and mass transport, and Schramm–Loewner evolution.",
   "profile": {
     "name": "Oded Schramm",
@@ -93,19 +93,19 @@
   },
   "connections_add": [
     {
-      "source": "oded-schramm",
+      "source": "schramm",
       "target": "thurston",
       "label": "Doctoral mentorship and circle packing",
       "description": "Documented mentorship: William Thurston supervised Schramm's 1990 Princeton doctorate on circle packing and conformal mappings."
     },
     {
-      "source": "oded-schramm",
+      "source": "schramm",
       "target": "roland-fraisse",
       "label": "Two approaches to finite patterns",
       "description": "Conceptual connection: Fraïssé limits organize homogeneous infinite structures through finite induced substructures, while Benjamini–Schramm limits record probability laws of finite-radius rooted neighborhoods."
     },
     {
-      "source": "oded-schramm",
+      "source": "schramm",
       "target": "lovasz",
       "label": "Sparse and dense graph limits",
       "description": "Conceptual reading connection: Benjamini–Schramm local weak convergence describes sparse bounded-degree graphs, while Lovász's graphon framework describes dense graph sequences."

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "event_id": "edit-2026-12-06-paul-seymour-graph-obstructions",
+  "source_key": "edit:2026-12-06:paul-seymour:graph-obstructions",
+  "created_at": "2026-12-05T23:27:47Z",
+  "kind": "profile-edit",
+  "person_id": "paul-seymour",
+  "base_revision": null,
+  "summary": "Add Paul Seymour with a worked minor-closed class and an explanation of the finite obstruction consequence.",
+  "profile": {
+    "name": "Paul Seymour",
+    "aliases": [
+      "Paul D. Seymour"
+    ],
+    "born": 1950,
+    "field": "graphs",
+    "title": "Why minor-closed graph classes have finite obstruction lists",
+    "bio": "Paul Seymour and Neil Robertson developed graph-minor theory. Their 2004 paper completing the proof of the graph-minor theorem established that the finite graphs are well-quasi-ordered by the minor relation.",
+    "formula": "For every infinite sequence G₁, G₂, … of finite graphs, some i < j has Gᵢ as a minor of Gⱼ.",
+    "impact": "Every minor-closed class of finite graphs has a finite list of minimal excluded minors, even when the class is defined by a condition that gives little clue about what its obstructions look like.",
+    "sections": [
+      {
+        "title": "A small case with an explicit obstruction",
+        "text": "Forests form a minor-closed class: deletion cannot create a cycle, and contracting an edge of a forest keeps it acyclic. Every nonforest contains a cycle. Delete the extra vertices and edges, then contract that cycle to a triangle. Thus the triangle K₃ is the only minimal excluded minor for forests. For a concrete comparison, C₄ has no triangle as a subgraph, but contracting one of its edges gives a triangle as a minor. The choice of graph operation changes the certificate."
+      },
+      {
+        "title": "Why the list must be finite",
+        "text": "Take a minor-closed class C. Starting from a graph outside C, keep taking proper minors outside C until no more are possible. This process terminates because there are only finitely many graphs obtainable as minors of a given finite graph, up to isomorphism. The result is a minimal excluded minor. Any two distinct minimal excluded minors are incomparable: if one were a proper minor of the other, the larger one would fail minimality. An infinite obstruction list would therefore produce an infinite antichain, which the Robertson–Seymour theorem rules out."
+      },
+      {
+        "title": "What happens inside the theorem",
+        "text": "The proof studies graphs that exclude a fixed minor. Highly connected pieces of such graphs can be described by almost-embeddings on a restricted set of surfaces. Robertson and Seymour’s final paper uses this structure to rule out an infinite sequence with no earlier graph minor-related to a later one. The finite obstruction argument is short once the well-quasi-order is known. Its conclusion alone gives neither the actual list for a given class nor a useful bound on the sizes of its members."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Robertson and Seymour, Graph Minors XX: Wagner’s conjecture (2004)",
+        "url": "https://web.math.princeton.edu/~pds/papers/GM20/GM20.pdf"
+      },
+      {
+        "label": "University of Lethbridge, Wagner’s theorem and Euler’s formula",
+        "url": "https://opentext.uleth.ca/Combinatorics/sect_planar-EulerFla.html"
+      },
+      {
+        "label": "MacTutor biography of Paul Douglas Seymour",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Seymour/"
+      }
+    ],
+    "questions": [
+      "What is the minimal excluded minor for the class of graphs that are disjoint unions of paths? Check cycles and vertices of degree three separately.",
+      "Which step in the finite obstruction proof breaks if you substitute the subgraph relation, and how do cycles of different lengths show it?",
+      "For a specific minor-closed class described by a drawing constraint, what computational experiments could suggest candidate obstructions, and what proof would certify that the list is complete?"
+    ]
+  },
+  "connections_add": [
+    {
+      "source": "klaus-wagner",
+      "target": "paul-seymour",
+      "label": "From planarity to minor-closed classes",
+      "description": "Wagner’s theorem specifies two forbidden minors for planarity. Robertson and Seymour prove that any minor-closed class has a finite obstruction list."
+    }
+  ]
+}

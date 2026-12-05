@@ -1,0 +1,66 @@
+{
+  "extensions": {
+    "limits": {"person": "levin", "why": "Return to the distinction between finding and checking a solution through Levin’s work on universal search and complete problems."},
+    "proofs": {"person": "vidick", "why": "Move from classical proof checking and optimization to nonlocal games, where provers sharing entanglement can use strategies unavailable to classical provers."},
+    "symmetry": {"person": "roland-fraisse", "why": "After studying how small neighborhoods constrain sparse graphs, ask when the finite induced substructures of a countable structure determine a homogeneous limit."},
+    "randomness": {"person": "yao", "why": "Connect pseudorandomness and hardness through Yao’s next-bit test for computational unpredictability."},
+    "algebra": {"person": "karmarkar", "why": "Compare algebraic certificates for polynomial optimization with a different use of geometry and algebra in polynomial-time linear programming."},
+    "information": {"person": "micali", "why": "Return to zero knowledge through Micali’s joint work with Goldreich and Wigderson on proofs for NP under cryptographic assumptions."},
+    "programming": {"person": "codd", "why": "Carry the idea of giving programs precise meaning into databases, where a query describes a result through relations and operations on them."},
+    "space": {"person": "gromov", "why": "After studying lengths on hyperbolic surfaces, give a group a metric using its generators and ask which geometric properties survive a change of generators."}
+  },
+  "additions": [
+    {
+      "id": "shortest-routes",
+      "title": "What makes a route shortest?",
+      "tag": "WEIGHTED GRAPHS",
+      "field": "algorithms",
+      "description": "On a directed graph, give A → B weight 2, A → C weight 5 and C → B weight −4. The best route from A to B costs 1. Follow three ways to find shortest routes and see which one can finalize B too early.",
+      "steps": [
+        {"person": "bellman", "why": "First find the cheapest route using at most one edge. Allow a second edge and check how the route through C improves the answer."},
+        {"person": "dijkstra", "why": "See why choosing the closest unsettled vertex works with nonnegative weights. Here B would be finalized before the negative edge from C can improve it."},
+        {"person": "floyd", "why": "Compute distances for all ordered pairs. Allow C as an intermediate vertex and compare the old A-to-B distance with the sum through C. Negative edges are allowed when there are no negative cycles."}
+      ],
+      "continues": ["random-walks", "bridges-and-places"]
+    },
+    {
+      "id": "random-walks",
+      "title": "Will a random walk come back?",
+      "tag": "PROBABILITY ON GRAPHS",
+      "field": "analysis",
+      "description": "Choose each next edge at random and ask whether you will ever return to the start. A simple walk returns almost surely on the square lattice, but has a positive chance of never returning on the cubic lattice.",
+      "steps": [
+        {"person": "markov", "why": "Write down the probabilities of the next move from each vertex to describe the walk as a Markov chain."},
+        {"person": "polya", "why": "Compare return to the origin on the square and cubic lattices. The same rule leads to different long-run behavior."},
+        {"person": "aldous", "why": "Root large finite graphs at uniformly chosen vertices and compare their finite-radius neighborhoods to define a random local limit."},
+        {"person": "schramm", "why": "Follow Benjamini and Schramm’s theorem that a distributional limit of finite planar graphs with uniformly bounded degree is almost surely recurrent."}
+      ],
+      "continues": ["shortest-routes"]
+    },
+    {
+      "id": "shortest-loops",
+      "title": "Which loops are shortest?",
+      "tag": "LENGTH AND DEFORMATION",
+      "field": "geometry",
+      "description": "On a flat square torus, a loop that winds once in each direction can be represented by a straight diagonal in the covering plane. Carry the distinction between winding and length to surfaces of negative curvature.",
+      "steps": [
+        {"person": "riemann", "why": "Use a metric to measure the length of a curve on a surface."},
+        {"person": "poincare", "why": "Group closed curves by whether one can be continuously deformed into another. Then ask for the shortest representative of a nontrivial class."},
+        {"person": "mirzakhani", "why": "On a fixed closed hyperbolic surface, count simple closed geodesics up to a length bound and ask how that count grows."}
+      ],
+      "continues": ["shortest-routes", "space"]
+    },
+    {
+      "id": "bridges-and-places",
+      "title": "Every bridge or every place?",
+      "tag": "EDGE AND VERTEX TRAVERSAL",
+      "field": "graphs",
+      "description": "Two triangles sharing one vertex have an Euler circuit because every degree is even. They have no Hamiltonian cycle because traveling between triangles requires revisiting the shared vertex.",
+      "steps": [
+        {"person": "euler", "why": "Ask for a closed walk using each edge once. Count degrees to explain why an arrival can be paired with a departure."},
+        {"person": "karp", "why": "Change the goal to a cycle visiting each vertex once. A degree count no longer decides it, and Hamiltonian cycle is NP-complete."}
+      ],
+      "continues": ["shortest-routes", "limits"]
+    }
+  ]
+}
