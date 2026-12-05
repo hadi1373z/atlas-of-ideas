@@ -400,6 +400,40 @@
           "why": "Ordering, balance, and occupancy are invariants: each update must preserve the properties that make future operations correct."
         }
       ]
+    },
+    {
+      "id": "graph-obstructions",
+      "name": "Graph obstructions",
+      "question": "What small witness can prove a graph fails a test?",
+      "description": "Start with Tutte’s test for pairing vertices, then see how Edmonds uses contraction to search for a matching. Follow contraction to Wagner’s test for planarity and Seymour and Robertson’s theorem about finite obstruction lists.",
+      "field": "graphs",
+      "terms": [
+        "odd components",
+        "perfect matching",
+        "augmenting path",
+        "edge contraction",
+        "forbidden minor",
+        "minor-closed"
+      ],
+      "start": "tutte",
+      "steps": [
+        {
+          "person": "tutte",
+          "why": "Remove vertices and count the odd components that need partners outside themselves."
+        },
+        {
+          "person": "edmonds",
+          "why": "Turn the matching question into a search. Contract an odd cycle to keep looking for an augmenting path."
+        },
+        {
+          "person": "klaus-wagner",
+          "why": "Use contraction to expose a small certificate that no crossing-free drawing exists."
+        },
+        {
+          "person": "paul-seymour",
+          "why": "See why every minor-closed class has a finite list of minimal obstructions."
+        }
+      ]
     }
   ]
 }

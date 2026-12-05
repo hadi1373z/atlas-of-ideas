@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "event_id": "edit-2026-12-06-klaus-wagner-graph-obstructions",
+  "source_key": "edit:2026-12-06:klaus-wagner:graph-obstructions",
+  "created_at": "2026-12-05T23:27:47Z",
+  "kind": "profile-edit",
+  "person_id": "klaus-wagner",
+  "base_revision": null,
+  "summary": "Add Klaus Wagner with a worked minor certificate for nonplanarity.",
+  "profile": {
+    "name": "Klaus Wagner",
+    "born": 1910,
+    "field": "graphs",
+    "title": "Two forbidden minors characterize planar graphs",
+    "bio": "Klaus Wagner’s 1937 planarity theorem describes exactly which finite graphs can be drawn in the plane without crossings. Its formulation treats edge contraction as a basic graph operation.",
+    "formula": "G is planar ⇔ neither K₅ nor K₃,₃ is a minor of G",
+    "impact": "Planarity is an example of a minor-closed property. Wagner’s theorem gives its exact list of minimal excluded graphs and motivates the broader graph-minor theorem.",
+    "sections": [
+      {
+        "title": "What a contraction does",
+        "text": "To contract an edge uv, merge u and v into one vertex, keeping the incident edges to other vertices. For simple graphs, discard any loops or duplicate edges. A minor of G is obtained by a sequence of vertex deletions, edge deletions, and edge contractions. In a planar drawing, an edge can be contracted by bringing its two endpoints together along the edge inside a narrow neighborhood. This explains why every minor of a planar graph remains planar."
+      },
+      {
+        "title": "A worked certificate on seven vertices",
+        "text": "Start with the complete bipartite graph K₃,₃ on sides {a,b,c} and {x,y,z}. Replace edge ax by a path a–p–x through a new vertex p. Contract ap to recover K₃,₃, which is nonplanar. For the latter claim, a planar embedding of K₃,₃ would have faces of length at least four, since the graph is simple, bipartite, and has no bridges. Counting edge sides gives 4f ≤ 2m. Euler’s formula with n = 6 and m = 9 gives f = 5, which would require 20 ≤ 18. The contraction therefore certifies that the seven-vertex graph is nonplanar as well."
+      },
+      {
+        "title": "Why the characterization is stronger than the example",
+        "text": "Finding one of the two minors proves nonplanarity because planarity survives contractions and deletions. The theorem also gives a guarantee in the other direction: every nonplanar finite graph has at least one of these two minors. Kuratowski’s theorem gives a related characterization in terms of subdivisions inside the graph. Contracting along the subdivided paths turns a Kuratowski obstruction into a Wagner obstruction. A general minor model allows whole connected groups of vertices to represent individual vertices of the smaller graph."
+      }
+    ],
+    "sources": [
+      {
+        "label": "University of Lethbridge, Wagner’s theorem and Euler’s formula",
+        "url": "https://opentext.uleth.ca/Combinatorics/sect_planar-EulerFla.html"
+      },
+      {
+        "label": "Wagner, Über eine Eigenschaft der ebenen Komplexe (1937), journal archive",
+        "url": "https://geodesic.mathdoc.fr/volume/MAN_1937__114/"
+      },
+      {
+        "label": "Robertson and Seymour, Graph Minors XX: Wagner’s conjecture (2004)",
+        "url": "https://web.math.princeton.edu/~pds/papers/GM20/GM20.pdf"
+      }
+    ],
+    "questions": [
+      "How would you record the six connected vertex sets of a K₃,₃ minor so a second reader could verify the certificate?",
+      "Can you construct a family whose graphs contain K₃,₃ as a minor but require increasingly long subdivided paths in a Kuratowski obstruction?",
+      "Which steps of the argument that contraction preserves planarity also work for a fixed surface with a handle?"
+    ]
+  },
+  "connections_add": [
+    {
+      "source": "edmonds",
+      "target": "klaus-wagner",
+      "label": "What contraction preserves",
+      "description": "Edmonds contracts an odd cycle so the search for an augmenting path can continue. Wagner contracts edges to expose a graph whose nonplanarity survives in the original graph. Follow contraction from a search operation to a structural certificate."
+    }
+  ]
+}

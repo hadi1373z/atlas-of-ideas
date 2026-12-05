@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "event_id": "edit-2026-12-06-tutte-graph-obstructions",
+  "source_key": "edit:2026-12-06:tutte:graph-obstructions",
+  "created_at": "2026-12-05T23:27:47Z",
+  "kind": "profile-edit",
+  "person_id": "tutte",
+  "base_revision": "9893fce5378b7b45842e1e5aeb8202b89653a467f5de620f030d3ebaccf762a6",
+  "summary": "Expand Tutte’s profile with the odd-component criterion for perfect matchings and a worked obstruction.",
+  "profile": {
+    "title": "The odd components that block a perfect matching",
+    "bio": "William Thomas Tutte’s 1947 theorem gives a complete test for whether the vertices of a finite graph can be paired along edges. Tutte also made foundational contributions to graph polynomials, flows, and matroids.",
+    "formula": "G has a perfect matching ⇔ odd(G − S) ≤ |S| for every S ⊆ V(G)",
+    "impact": "A perfect matching certifies that a pairing works. Tutte’s theorem gives a certificate for failure too: a set of vertices whose removal leaves too many odd components.",
+    "extended": true,
+    "readMinutes": 5,
+    "sections": [
+      {
+        "title": "Why odd components make demands",
+        "text": "A perfect matching is a set of edges that pairs every vertex exactly once. Delete a set S of vertices from G and examine the connected components of G − S. Inside an odd component, internal matching edges cover an even number of vertices. At least one vertex must therefore be paired to a vertex of S. Distinct odd components require distinct partners because a matching uses each vertex at most once. This proves that odd(G − S) cannot exceed |S| if a perfect matching exists. Tutte’s converse is the deeper part: if the inequality holds for every S, some perfect matching exists."
+      },
+      {
+        "title": "A graph on four vertices can still fail",
+        "text": "Take the star with one center c joined to three leaves a, b and d. The graph is connected and has even order, yet deleting S = {c} leaves three single-vertex components. The condition fails because 3 > 1. Add the edge ab and a perfect matching becomes possible: use ab together with cd. For the same S, the graph after deletion now has one even component {a,b} and one odd component {d}. That repairs the displayed obstruction, while the two explicit edges certify that every other choice of S also passes."
+      },
+      {
+        "title": "Recognizing a certificate and finding one",
+        "text": "A proposed obstruction is easy to check by deleting S and traversing the remaining graph to count the odd components. Brute force over all S would still examine exponentially many sets. Edmonds’s maximum-matching algorithm takes a different route: it searches for augmenting paths and contracts certain odd cycles during that search. The matching theorem describes why failure has a short structural certificate, while the algorithm addresses the problem of finding a largest matching."
+      }
+    ],
+    "sources": [
+      {
+        "label": "Tutte, The Factorization of Linear Graphs (1947)",
+        "url": "https://doi.org/10.1112/jlms/s1-22.2.107"
+      },
+      {
+        "label": "Anderson, Sufficient conditions for matchings",
+        "url": "https://doi.org/10.1017/S0013091500009809"
+      },
+      {
+        "label": "Edmonds, Paths, Trees, and Flowers (1965)",
+        "url": "https://doi.org/10.4153/CJM-1965-045-4"
+      },
+      {
+        "label": "MacTutor biography of William Tutte",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Tutte/"
+      }
+    ],
+    "questions": [
+      "Can two incomparable vertex sets independently certify failure on the same connected graph? Construct an example and compare the inequalities.",
+      "How would you turn a neighborhood that violates Hall’s condition into an odd-component obstruction in a balanced bipartite graph?",
+      "On a graph with many odd cycles, how would you design a certificate format that lets a reader verify a computed maximum matching without rerunning the matching algorithm?"
+    ]
+  },
+  "connections_add": [
+    {
+      "source": "tutte",
+      "target": "edmonds",
+      "label": "Perfect matchings and augmenting paths",
+      "description": "Tutte characterizes when a perfect matching exists. Edmonds gives a polynomial-time search for maximum matchings in arbitrary finite graphs. Read these together to compare a structural certificate with an algorithm."
+    }
+  ]
+}
