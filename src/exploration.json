@@ -432,6 +432,10 @@
         {
           "person": "paul-seymour",
           "why": "See why every minor-closed class has a finite list of minimal obstructions."
+        },
+        {
+          "person": "whitney",
+          "why": "Change the object from a graph to its cycle matroid. Compare what deletion and contraction preserve when the data record which sets of edges form cycles."
         }
       ]
     }
